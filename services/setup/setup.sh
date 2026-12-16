@@ -138,9 +138,10 @@ EOF
     HOST_AUDIO_PCM_NAME=$(echo "host_audio_in_$HOST_AUDIO_NAME" | tr ' ' '_' | tr '[:upper:]' '[:lower:]')
     cat >> "$ASOUND_TMP" <<EOF
 pcm.$HOST_AUDIO_PCM_NAME {
-    type hw
-    card $HOST_AUDIO_DEVICE
-    device 0
+    type plug
+    slave {
+        pcm "hw:$HOST_AUDIO_DEVICE,0"
+    }
 }
 
 EOF

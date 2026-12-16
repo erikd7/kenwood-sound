@@ -84,7 +84,7 @@ Top-level options
 
 - `stream_name`: string — name shown in Snapcast for host audio input.
 - `device`: string — ALSA device name (e.g. `CODEC`, `sndrpihifiberry`). Run `aplay -l` to find your device name in the output (e.g. "card 5: CODEC [USB AUDIO CODEC]"). Using the device name instead of the card number ensures the connection survives reboots when ALSA reorders cards.
-- `sample_format`: string — ALSA hardware input format (`RATE:BITS:CHANNELS`; default `48000:24:2`). The input device must support this format.
+- `sample_format`: string — ALSA input format (`RATE:BITS:CHANNELS`; default `48000:24:2`). ALSA converts to the device's native format when needed; retaining full source quality requires hardware that supports this format.
 
 `snapclient` object
 
