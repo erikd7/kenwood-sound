@@ -46,6 +46,7 @@ device_type: $DEVICE_TYPE
 audio_backend: pipe
 audio_output_pipe: "$LIB_FIFO"
 audio_output_pipe_format: s16le
+audio_output_pipe_wait_for_reader: true
 
 bitrate: $BITRATE
 initial_volume: $INITIAL_VOLUME
