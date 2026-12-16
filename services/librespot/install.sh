@@ -31,7 +31,7 @@ sudo chown -R librespot:librespot /var/lib/librespot/.config
 
 TMPDIR=$(mktemp -d)
 echo "Downloading go-librespot tarball for $LIBRESPOT_ARCH..."
-curl -L "https://github.com/devgianlu/go-librespot/releases/download/v0.6.2/go-librespot_linux_$LIBRESPOT_ARCH.tar.gz" \
+curl -L "https://github.com/devgianlu/go-librespot/releases/download/v0.10.8/go-librespot_linux_$LIBRESPOT_ARCH.tar.gz" \
     -o "$TMPDIR/librespot.tar.gz"
 
 echo "Extracting binary..."
