@@ -8,7 +8,7 @@
       "control": 1705
     },
     "codec": "flac",
-    "sample_format": "48000:16:2",
+    "default_sample_format": "48000:24:2",
     "buffer_ms": 100,
     "streams": {
       "librespot": false,
@@ -33,14 +33,22 @@
     "stream_name": "Spotify",
     "device_type": "speaker",
     "bitrate": 320,
+    "sample_format": "44100:16:2",
     "initial_volume": 80,
     "volume_steps": 100
   },
   "airplay": {
-    "stream_name": "AirPlay"
+    "stream_name": "AirPlay",
+    "sample_format": "44100:16:2"
   },
   "plexamp": {
-    "stream_name": "Plexamp"
+    "stream_name": "Plexamp",
+    "sample_format": "48000:24:2"
+  },
+  "host_audio": {
+    "stream_name": "Host Audio",
+    "device": "CODEC",
+    "sample_format": "48000:24:2"
   },
   "snapclient": {
     "server_host": "localhost",

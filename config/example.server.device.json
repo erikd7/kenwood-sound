@@ -8,7 +8,7 @@
       "control": 1705
     },
     "codec": "flac",
-    "sample_format": "48000:16:2",
+    "default_sample_format": "48000:24:2",
     "buffer_ms": 100,
     "streams": {
       "librespot": true,
@@ -30,11 +30,12 @@
     }
   },
   "plexamp": {
-    "stream_name": "Plexamp"
+    "stream_name": "Plexamp",
+    "sample_format": "48000:24:2"
   },
   "host_audio": {
     "stream_name": "External Audio Input",
     "device": "find from aplay -l",
-    "sample_format": "48000:16:2"
+    "sample_format": "48000:24:2"
   }
 }

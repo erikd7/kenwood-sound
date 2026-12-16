@@ -54,7 +54,7 @@ Top-level options
   - `audio` (default: `1704`)
   - `control` (default: `1705`)
 - `codec`: string — `flac` or `pcm` (default `flac`).
-- `sample_format`: string — `RATE:BITS:CHANNELS` (e.g. `44100:16:2` or `48000:16:2`). This sets snapserver global sampleformat.
+- `default_sample_format`: string — `RATE:BITS:CHANNELS` (default `48000:24:2`). This sets Snapserver's shared stream format; sources are converted to it as needed.
 - `buffer_ms`: integer — buffer size in milliseconds.
 - `streams`: object — enable/disable sources (booleans):
   - `librespot`: enable Spotify source
@@ -67,21 +67,24 @@ Top-level options
 - `stream_name`: string — name shown in Snapcast for the Spotify stream.
 - `device_type`: string — `speaker` or `player` (in librespot config)
 - `bitrate`: integer — Spotify bitrate (e.g. `320`)
+- `sample_format`: string — librespot pipe format (default `44100:16:2`).
 - `initial_volume`: integer — 0–100
 
 `airplay` object
 
 - `stream_name`: string — name shown in Snapcast for AirPlay.
+- `sample_format`: string — Shairport-Sync pipe format (default `44100:16:2`).
 
 `plexamp` object
 
 - `stream_name`: string — name shown in Snapcast for Plexamp audio.
+- `sample_format`: string — Plexamp ALSA loopback format (default `48000:24:2`).
 
 `host_audio` object
 
 - `stream_name`: string — name shown in Snapcast for host audio input.
 - `device`: string — ALSA device name (e.g. `CODEC`, `sndrpihifiberry`). Run `aplay -l` to find your device name in the output (e.g. "card 5: CODEC [USB AUDIO CODEC]"). Using the device name instead of the card number ensures the connection survives reboots when ALSA reorders cards.
-- `sample_format`: string — sample format for this source (`RATE:BITS:CHANNELS`).
+- `sample_format`: string — ALSA hardware input format (`RATE:BITS:CHANNELS`; default `48000:24:2`). The input device must support this format.
 
 `snapclient` object
 
@@ -116,7 +119,7 @@ More in the `/config` directory.
       "control": 1705
     },
     "codec": "flac",
-    "sample_format": "48000:16:2",
+    "default_sample_format": "48000:24:2",
     "buffer_ms": 100,
     "streams": {
       "librespot": true,
@@ -129,19 +132,22 @@ More in the `/config` directory.
     "stream_name": "Spotify",
     "device_type": "speaker",
     "bitrate": 320,
+    "sample_format": "44100:16:2",
     "initial_volume": 80,
     "volume_steps": 100
   },
   "airplay": {
-    "stream_name": "AirPlay"
+    "stream_name": "AirPlay",
+    "sample_format": "44100:16:2"
   },
   "plexamp": {
-    "stream_name": "Plexamp"
+    "stream_name": "Plexamp",
+    "sample_format": "48000:24:2"
   },
   "host_audio": {
     "stream_name": "Turntable",
     "device": "CODEC",
-    "sample_format": "48000:16:2"
+    "sample_format": "48000:24:2"
   },
   "snapclient": {
     "server_host": "localhost",

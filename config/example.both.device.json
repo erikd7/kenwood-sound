@@ -8,7 +8,7 @@
       "control": 1705
     },
     "codec": "flac",
-    "sample_format": "48000:16:2",
+    "default_sample_format": "48000:24:2",
     "buffer_ms": 100,
     "streams": {
       "librespot": true,
@@ -33,14 +33,17 @@
     "stream_name": "Watson's Spotify",
     "device_type": "speaker",
     "bitrate": 320,
+    "sample_format": "44100:16:2",
     "initial_volume": 80,
     "volume_steps": 100
   },
   "plexamp": {
-    "stream_name": "Sherlock's Plexamp"
+    "stream_name": "Sherlock's Plexamp",
+    "sample_format": "48000:24:2"
   },
   "airplay": {
-    "stream_name": "AirPlay"
+    "stream_name": "AirPlay",
+    "sample_format": "44100:16:2"
   },
   "snapclient": {
     "server_host": "localhost",
@@ -50,6 +53,6 @@
   "host_audio": {
     "stream_name": "CD Player",
     "device": "CODEC",
-    "sample_format": "48000:16:2"
+    "sample_format": "48000:24:2"
   }
 }

@@ -31,7 +31,15 @@ if ! command -v jq >/dev/null 2>&1; then
 fi
 
 # Merge device.json with default.device.json (device overrides defaults)
-jq -s '.[0] * .[1]' "$DEFAULT_CONFIG" "$DEVICE_CONFIG" > "$MERGED_CONFIG"
+jq -s '
+  .[0] as $defaults
+  | .[1] as $device
+  | $defaults * $device
+  | if ($device.snapserver.default_sample_format == null and $device.snapserver.sample_format != null)
+    then .snapserver.default_sample_format = $device.snapserver.sample_format
+    else .
+    end
+' "$DEFAULT_CONFIG" "$DEVICE_CONFIG" > "$MERGED_CONFIG"
 CONFIG="$MERGED_CONFIG"
 
 # Ensure temporary merged file is cleaned up
@@ -61,7 +69,7 @@ ASOUND_FILE="/etc/asound.conf"
 ASOUND_TMP="/etc/asound.conf.tmp"
 
 # Read useful audio-related config values
-SAMPLE_FORMAT=$(jq -r '.snapserver.sample_format' "$CONFIG")
+PLEXAMP_SAMPLE_FORMAT=$(jq -r '.plexamp.sample_format' "$CONFIG")
 USE_PLEXAMP=$(jq -r '.snapserver.streams.plexamp' "$CONFIG")
 USE_HOST_AUDIO=$(jq -r '.snapserver.streams.host_audio' "$CONFIG")
 USE_SNAPWEB=$(jq -r '.snapweb.enabled // false' "$CONFIG")
@@ -71,7 +79,7 @@ if [ "$USE_KENWOOD_SOUND_UI" = "true" ]; then
 fi
 
 # Parse sample format (RATE:BITS:CHANNELS)
-IFS=':' read -r AS_RATE AS_BITS AS_CHANNELS <<< "$SAMPLE_FORMAT"
+IFS=':' read -r AS_RATE AS_BITS AS_CHANNELS <<< "$PLEXAMP_SAMPLE_FORMAT"
 case "$AS_BITS" in
   16) AS_FORMAT="S16_LE" ;;
   24) AS_FORMAT="S24_LE" ;;
