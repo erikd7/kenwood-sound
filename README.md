@@ -25,7 +25,7 @@ I set this up using a cluster of Raspberry Pi 4 Bs with [HifiBerry DACs](https:/
 
 ### OS
 
-My Raspberry Pis are running [Raspberry Pi OS Lite](https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2025-12-04/2025-12-04-raspios-trixie-arm64-lite.img.xz), which is lightweight GUI-less x64 Debian distro.
+My Raspberry Pis are running [Raspberry Pi OS Lite](https://www.raspberrypi.com/software/operating-systems/), which is lightweight GUI-less x64 Debian distro.
 
 ## Configuration
 

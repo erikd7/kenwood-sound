@@ -114,6 +114,8 @@ uninstall:
 
 reinstall: uninstall install enable
 
+start: systemctl start kenwood-sound
+
 status:
 	systemctl status setup || true
 	systemctl status snapserver || true
