@@ -84,6 +84,17 @@ disable:
 
 uninstall:
 	@echo "Uninstalling..."
+	sudo systemctl stop kenwood-sound.service || true
+	sudo systemctl stop setup.service || true
+	sudo systemctl stop plexamp.service || true
+	sudo systemctl stop caldera.service || true
+	sudo systemctl stop librespot.service || true
+	sudo systemctl stop shairport-sync.service || true
+	sudo systemctl stop snapserver.service || true
+	sudo systemctl stop snapclient.service || true
+	sudo systemctl stop ui.service || true
+	sudo systemctl stop shutdown-listener.service || true
+
 	sudo systemctl disable setup.service || true
 	sudo systemctl disable plexamp.service || true
 	sudo systemctl disable caldera.service || true
@@ -119,9 +130,10 @@ uninstall:
 	sudo systemctl daemon-reload
 	@echo "Uninstall complete."
 
-reinstall: uninstall install enable
+reinstall: uninstall install enable start
 
-start: systemctl start kenwood-sound
+start:
+	sudo systemctl start kenwood-sound.service
 
 status:
 	systemctl status setup || true
