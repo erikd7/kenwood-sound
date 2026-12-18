@@ -8,8 +8,10 @@ Wants=network-online.target
 User=caldera
 Group=audio
 Environment=HOME=/var/lib/caldera
+Environment=XDG_CONFIG_HOME=/var/lib/caldera/.config
 Environment=ALSA_CONFIG_PATH=/etc/kenwood-sound/caldera.asound.conf
 WorkingDirectory=/var/lib/caldera
+ExecStartPre=/var/lib/caldera/caldera-music/caldera-music --config /var/lib/caldera/.config/caldera-music --set audio.sampleRate=0
 ExecStart=/var/lib/caldera/caldera-music/caldera-music --device caldera_fifo
 Restart=on-failure
 RestartSec=5

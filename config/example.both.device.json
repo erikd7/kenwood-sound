@@ -13,7 +13,7 @@
     "streams": {
       "librespot": true,
       "airplay": true,
-      "plexamp": true,
+      "plexamp": false,
       "caldera": true,
       "host_audio": true
     }
@@ -40,11 +40,11 @@
   },
   "plexamp": {
     "stream_name": "Sherlock's Plexamp",
-    "sample_format": "48000:24:2"
+    "sample_format": "96000:24:2"
   },
   "caldera": {
     "stream_name": "Caldera Music",
-    "sample_format": "48000:24:2"
+    "sample_format": "96000:24:2"
   },
   "airplay": {
     "stream_name": "AirPlay",

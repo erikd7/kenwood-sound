@@ -44,11 +44,11 @@
   },
   "plexamp": {
     "stream_name": "Plexamp",
-    "sample_format": "48000:24:2"
+    "sample_format": "96000:24:2"
   },
   "caldera": {
     "stream_name": "Caldera Music",
-    "sample_format": "48000:24:2"
+    "sample_format": "96000:24:2"
   },
   "host_audio": {
     "stream_name": "Host Audio",

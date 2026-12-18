@@ -79,12 +79,12 @@ Top-level options
 `plexamp` object
 
 - `stream_name`: string — name shown in Snapcast for Plexamp audio.
-- `sample_format`: string — Plexamp ALSA loopback format (default `48000:24:2`).
+- `sample_format`: string — Plexamp ALSA loopback format (default `96000:24:2`).
 
 `caldera` object
 
 - `stream_name`: string — name shown in Snapcast for Caldera Music.
-- `sample_format`: string — Caldera ALSA-to-FIFO format (default `48000:24:2`). This integration uses a fixed rate and sample depth; audio above the configured rate is resampled by ALSA.
+- `sample_format`: string — Caldera ALSA-to-FIFO format (default `96000:24:2`). Caldera is configured with `audio.sampleRate=0` to follow the source rate; ALSA converts it to the fixed FIFO format.
 
 `host_audio` object
 
@@ -149,11 +149,11 @@ More in the `/config` directory.
   },
   "plexamp": {
     "stream_name": "Plexamp",
-    "sample_format": "48000:24:2"
+    "sample_format": "96000:24:2"
   },
   "caldera": {
     "stream_name": "Caldera Music",
-    "sample_format": "48000:24:2"
+    "sample_format": "96000:24:2"
   },
   "host_audio": {
     "stream_name": "Turntable",
@@ -319,7 +319,7 @@ The first run of Plexamp requires interactive inline configuration. Use the `qui
 
 Runs [Caldera Music Headless](https://caldera.homes/music/headless) as a dedicated service user. It writes to its own `/tmp/calderafifo` FIFO through a fixed-format ALSA PCM and is exposed as a separate Snapcast stream. Enable it with `snapserver.streams.caldera`; the first run prompts for Caldera/Plex account login during `quick-start.sh`.
 
-The default stream format is `48000:24:2`, preserving 24-bit/48 kHz tracks. Because Snapserver's pipe source uses a fixed format, other sample rates are converted to the configured rate.
+The Caldera FIFO format defaults to `96000:24:2`. Caldera follows the source sample rate, and ALSA converts it to the configured FIFO format.
 
 ### Spotify
 
