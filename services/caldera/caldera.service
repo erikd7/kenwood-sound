@@ -1,0 +1,18 @@
+[Unit]
+Description=Caldera Music
+After=network-online.target setup.service
+Requires=setup.service
+Wants=network-online.target
+
+[Service]
+User=caldera
+Group=audio
+Environment=HOME=/var/lib/caldera
+Environment=ALSA_CONFIG_PATH=/etc/kenwood-sound/caldera.asound.conf
+WorkingDirectory=/var/lib/caldera
+ExecStart=/var/lib/caldera/caldera-music/caldera-music --device caldera_fifo
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

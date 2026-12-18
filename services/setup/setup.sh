@@ -71,6 +71,7 @@ ASOUND_TMP="/etc/asound.conf.tmp"
 # Read useful audio-related config values
 PLEXAMP_SAMPLE_FORMAT=$(jq -r '.plexamp.sample_format' "$CONFIG")
 USE_PLEXAMP=$(jq -r '.snapserver.streams.plexamp' "$CONFIG")
+USE_CALDERA=$(jq -r '.snapserver.streams.caldera' "$CONFIG")
 USE_HOST_AUDIO=$(jq -r '.snapserver.streams.host_audio' "$CONFIG")
 USE_SNAPWEB=$(jq -r '.snapweb.enabled // false' "$CONFIG")
 USE_KENWOOD_SOUND_UI=$(jq -r '.kenwood_sound_ui.enabled // false' "$CONFIG")
@@ -192,6 +193,10 @@ if [ -f "$CONFIG_BIN_DIR/kenwood-sound-plexamp-setup" ]; then
   "$CONFIG_BIN_DIR/kenwood-sound-plexamp-setup" "$CONFIG" "$ROLE"
 fi
 
+if [ -f "$CONFIG_BIN_DIR/kenwood-sound-caldera-setup" ]; then
+  "$CONFIG_BIN_DIR/kenwood-sound-caldera-setup" "$CONFIG" "$ROLE"
+fi
+
 # Generate Environment File
 
 cat > "$ENV_FILE" <<EOF
@@ -199,6 +204,7 @@ DEVICE_NAME="$DEVICE_NAME"
 HOSTNAME_SAFE="$HOSTNAME_SAFE"
 ROLE="$ROLE"
 USE_PLEXAMP="$USE_PLEXAMP"
+USE_CALDERA="$USE_CALDERA"
 USE_SNAPWEB="$USE_SNAPWEB"
 USE_KENWOOD_SOUND_UI="$USE_KENWOOD_SOUND_UI"
 SNAPSERVER_NAME="$SNAPSERVER_NAME"

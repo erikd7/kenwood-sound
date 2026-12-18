@@ -8,12 +8,17 @@ systemctl disable snapclient.service || true
 systemctl disable librespot.service || true
 systemctl disable shairport-sync.service || true
 systemctl disable plexamp.service || true
+systemctl disable caldera.service || true
 systemctl disable ui.service || true
 
 case "$ROLE" in
   server)
     systemctl enable plexamp
     systemctl restart plexamp
+    if [ "${USE_CALDERA:-false}" = "true" ]; then
+      systemctl enable caldera
+      systemctl restart caldera
+    fi
     systemctl enable librespot
     systemctl restart librespot
     systemctl enable shairport-sync
@@ -30,6 +35,10 @@ case "$ROLE" in
   both)
     systemctl enable plexamp
     systemctl restart plexamp
+    if [ "${USE_CALDERA:-false}" = "true" ]; then
+      systemctl enable caldera
+      systemctl restart caldera
+    fi
     systemctl enable librespot
     systemctl restart librespot
     systemctl enable shairport-sync

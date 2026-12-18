@@ -29,6 +29,7 @@ install:
 	sudo cp services/librespot/setup.sh $(BIN_DIR)/$(PROJECT_NAME)-librespot-setup
 	sudo cp services/shairport-sync/setup.sh $(BIN_DIR)/$(PROJECT_NAME)-shairport-setup
 	sudo cp services/plexamp/setup.sh $(BIN_DIR)/$(PROJECT_NAME)-plexamp-setup
+	sudo cp services/caldera/setup.sh $(BIN_DIR)/$(PROJECT_NAME)-caldera-setup
 	sudo cp services/start-services.sh $(BIN_DIR)/$(PROJECT_NAME)-start
 	sudo chmod +x $(BIN_DIR)/$(PROJECT_NAME)-*
 
@@ -40,6 +41,7 @@ install:
 	sudo cp services/setup/setup.service $(SYSTEMD_DIR)/
 	sudo cp services/librespot/librespot.service $(SYSTEMD_DIR)/
 	sudo cp services/plexamp/plexamp.service $(SYSTEMD_DIR)/
+	sudo cp services/caldera/caldera.service $(SYSTEMD_DIR)/
 	sudo cp services/snapserver/snapserver.service $(SYSTEMD_DIR)/
 	sudo cp services/snapclient/snapclient.service $(SYSTEMD_DIR)/
 	sudo cp services/ui.service $(SYSTEMD_DIR)/
@@ -59,6 +61,7 @@ install:
 enable:
 	sudo systemctl enable setup.service
 	sudo systemctl enable plexamp.service
+	@if sudo bash -c '. /etc/kenwood-sound/kenwood-sound.env && [ "$$USE_CALDERA" = "true" ] && { [ "$$ROLE" = "server" ] || [ "$$ROLE" = "both" ]; }'; then sudo systemctl enable caldera.service; fi
 	sudo systemctl enable librespot.service
 	sudo systemctl enable snapserver.service
 	sudo systemctl enable snapclient.service
@@ -70,6 +73,7 @@ enable:
 disable:
 	sudo systemctl disable setup.service || true
 	sudo systemctl disable plexamp.service || true
+	sudo systemctl disable caldera.service || true
 	sudo systemctl disable librespot.service || true
 	sudo systemctl disable snapserver.service || true
 	sudo systemctl disable snapclient.service || true
@@ -82,6 +86,7 @@ uninstall:
 	@echo "Uninstalling..."
 	sudo systemctl disable setup.service || true
 	sudo systemctl disable plexamp.service || true
+	sudo systemctl disable caldera.service || true
 	sudo systemctl disable librespot.service || true
 	sudo systemctl disable snapserver.service || true
 	sudo systemctl disable snapclient.service || true
@@ -91,6 +96,7 @@ uninstall:
 
 	sudo rm -f $(SYSTEMD_DIR)/setup.service
 	sudo rm -f $(SYSTEMD_DIR)/plexamp.service
+	sudo rm -f $(SYSTEMD_DIR)/caldera.service
 	sudo rm -f $(SYSTEMD_DIR)/librespot.service
 	sudo rm -f $(SYSTEMD_DIR)/snapserver.service
 	sudo rm -f $(SYSTEMD_DIR)/snapclient.service
@@ -106,6 +112,7 @@ uninstall:
 	sudo rm -f $(BIN_DIR)/$(PROJECT_NAME)-librespot-setup
 	sudo rm -f $(BIN_DIR)/$(PROJECT_NAME)-shairport-setup
 	sudo rm -f $(BIN_DIR)/$(PROJECT_NAME)-plexamp-setup
+	sudo rm -f $(BIN_DIR)/$(PROJECT_NAME)-caldera-setup
 	sudo rm -f $(BIN_DIR)/$(PROJECT_NAME)-start
 	sudo rm -f $(BIN_DIR)/shutdown-listener.sh
 
@@ -122,6 +129,7 @@ status:
 	systemctl status snapclient || true
 	systemctl status ui || true
 	systemctl status plexamp || true
+	systemctl status caldera || true
 	systemctl status librespot || true
 	systemctl status shairport-sync || true
 	systemctl status kenwood-sound || true

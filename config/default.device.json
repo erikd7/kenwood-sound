@@ -14,6 +14,7 @@
       "librespot": false,
       "airplay": false,
       "plexamp": false,
+      "caldera": false,
       "host_audio": false
     }
   },
@@ -43,6 +44,10 @@
   },
   "plexamp": {
     "stream_name": "Plexamp",
+    "sample_format": "48000:24:2"
+  },
+  "caldera": {
+    "stream_name": "Caldera Music",
     "sample_format": "48000:24:2"
   },
   "host_audio": {

@@ -26,16 +26,19 @@ BUFFER_MS=$(jq -r '.snapserver.buffer_ms' "$CONFIG")
 USE_LIBRESPOT=$(jq -r '.snapserver.streams.librespot' "$CONFIG")
 USE_AIRPLAY=$(jq -r '.snapserver.streams.airplay' "$CONFIG")
 USE_PLEXAMP=$(jq -r '.snapserver.streams.plexamp' "$CONFIG")
+USE_CALDERA=$(jq -r '.snapserver.streams.caldera' "$CONFIG")
 USE_HOST_AUDIO=$(jq -r '.snapserver.streams.host_audio' "$CONFIG")
 
 LIBRESPOT_NAME=$(jq -r '.librespot.stream_name' "$CONFIG")
 AIRPLAY_NAME=$(jq -r '.airplay.stream_name' "$CONFIG")
 PLEXAMP_NAME=$(jq -r '.plexamp.stream_name' "$CONFIG")
+CALDERA_NAME=$(jq -r '.caldera.stream_name' "$CONFIG")
 HOST_AUDIO_NAME=$(jq -r '.host_audio.stream_name' "$CONFIG")
 
 LIBRESPOT_SAMPLE_FORMAT=$(jq -r '.librespot.sample_format' "$CONFIG")
 AIRPLAY_SAMPLE_FORMAT=$(jq -r '.airplay.sample_format' "$CONFIG")
 PLEXAMP_SAMPLE_FORMAT=$(jq -r '.plexamp.sample_format' "$CONFIG")
+CALDERA_SAMPLE_FORMAT=$(jq -r '.caldera.sample_format' "$CONFIG")
 HOST_AUDIO_SAMPLE_FORMAT=$(jq -r '.host_audio.sample_format' "$CONFIG")
 
 # Start config
@@ -74,6 +77,12 @@ fi
 if [ "$USE_PLEXAMP" = "true" ]; then
   cat >> "$TMP_CONF" <<EOF
 source = alsa:///?name=$PLEXAMP_NAME&device=plexamp_in&sampleformat=$PLEXAMP_SAMPLE_FORMAT
+EOF
+fi
+
+if [ "$USE_CALDERA" = "true" ]; then
+  cat >> "$TMP_CONF" <<EOF
+source = pipe:///tmp/calderafifo?name=$CALDERA_NAME&sampleformat=$CALDERA_SAMPLE_FORMAT&wd_timeout=7800
 EOF
 fi
 

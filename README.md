@@ -1,6 +1,6 @@
 # Kenwood Sound
 
-Kenwood Sound is a repeatable, config-driven toolkit to build a multiroom audio system using Snapcast with several sources set up out of the box, including Plexamp, shairport-sync (AirPlay), and go-librespot (Spotify Connect). It targets Raspberry Pi devices (or similar Linux SBCs) and aims to be simple to deploy and manage.
+Kenwood Sound is a repeatable, config-driven toolkit to build a multiroom audio system using Snapcast with several sources set up out of the box, including Plexamp, Caldera Music, shairport-sync (AirPlay), and go-librespot (Spotify Connect). It targets Raspberry Pi devices (or similar Linux SBCs) and aims to be simple to deploy and manage.
 
 I'm going to write the rest of this readme with the silly assumption that one person one day might read it.
 
@@ -42,7 +42,7 @@ Follow this format when editing `config/device.json`. Only include keys you want
 Top-level options
 
 - `role`: string — one of `server`, `client`, `both`.
-  - `server`: run Snapserver and source services (Plexamp, librespot, shairport-sync).
+  - `server`: run Snapserver and source services (Plexamp, Caldera Music, librespot, shairport-sync).
   - `client`: run Snapclient to receive audio and play it locally.
   - `both`: run both server and client roles on the same device.
 - `device_name`: string — physical/host name of the device (also set as system hostname).
@@ -60,6 +60,7 @@ Top-level options
   - `librespot`: enable Spotify source
   - `airplay`: enable AirPlay source
   - `plexamp`: enable Plexamp source
+  - `caldera`: enable Caldera Music source
   - `host_audio`: enable local host audio capture
 
 `librespot` object
@@ -79,6 +80,11 @@ Top-level options
 
 - `stream_name`: string — name shown in Snapcast for Plexamp audio.
 - `sample_format`: string — Plexamp ALSA loopback format (default `48000:24:2`).
+
+`caldera` object
+
+- `stream_name`: string — name shown in Snapcast for Caldera Music.
+- `sample_format`: string — Caldera ALSA-to-FIFO format (default `48000:24:2`). This integration uses a fixed rate and sample depth; audio above the configured rate is resampled by ALSA.
 
 `host_audio` object
 
@@ -125,6 +131,7 @@ More in the `/config` directory.
       "librespot": true,
       "airplay": true,
       "plexamp": true,
+      "caldera": true,
       "host_audio": true
     }
   },
@@ -142,6 +149,10 @@ More in the `/config` directory.
   },
   "plexamp": {
     "stream_name": "Plexamp",
+    "sample_format": "48000:24:2"
+  },
+  "caldera": {
+    "stream_name": "Caldera Music",
     "sample_format": "48000:24:2"
   },
   "host_audio": {
@@ -294,7 +305,7 @@ To enable Kenwood Sound UI in your config, set:
 
 ## Sources
 
-Four sources have been set up out of the box.
+Five sources have been set up out of the box.
 
 ### Plexamp
 
@@ -303,6 +314,12 @@ Runs [Plexamp headless](https://www.plex.tv/media-server-downloads/#plex-plexamp
 #### Setup
 
 The first run of Plexamp requires interactive inline configuration. Use the `quick-start.sh` script to set this smoothly.
+
+### Caldera Music
+
+Runs [Caldera Music Headless](https://caldera.homes/music/headless) as a dedicated service user. It writes to its own `/tmp/calderafifo` FIFO through a fixed-format ALSA PCM and is exposed as a separate Snapcast stream. Enable it with `snapserver.streams.caldera`; the first run prompts for Caldera/Plex account login during `quick-start.sh`.
+
+The default stream format is `48000:24:2`, preserving 24-bit/48 kHz tracks. Because Snapserver's pipe source uses a fixed format, other sample rates are converted to the configured rate.
 
 ### Spotify
 
@@ -369,7 +386,7 @@ ls -l /etc/snapserver.conf /etc/asound.conf || true
 
 ```sh
 sudo test -f /etc/kenwood-sound/kenwood-sound.env && echo "env ok" || echo "env missing"
-systemctl status kenwood-sound snapserver snapclient plexamp librespot shairport-sync --no-pager
+systemctl status kenwood-sound snapserver snapclient plexamp caldera librespot shairport-sync --no-pager
 ```
 
 - Check Snapserver UI (if running locally):

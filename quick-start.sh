@@ -45,6 +45,11 @@ if [ "${USE_PLEXAMP:-false}" = "true" ]; then
 	sudo sh services/plexamp/initialize.sh
 fi
 
+if [ "${USE_CALDERA:-false}" = "true" ]; then
+	echo "Initializing Caldera Music..."
+	sudo sh services/caldera/initialize.sh
+fi
+
 echo "Starting services..."
 sudo systemctl start kenwood-sound
 
