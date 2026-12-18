@@ -46,6 +46,11 @@ if [ "${USE_PLEXAMP:-false}" = "true" ]; then
 fi
 
 if [ "${USE_CALDERA:-false}" = "true" ]; then
+	if [ ! -f /var/lib/caldera/.caldera-authenticated ]; then
+		echo "Caldera Music needs to be linked to your account."
+		printf "Press Enter to start the Caldera Music login: "
+		read -r _
+	fi
 	echo "Initializing Caldera Music..."
 	sudo sh services/caldera/initialize.sh
 fi
