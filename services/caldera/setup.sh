@@ -44,6 +44,8 @@ chown caldera:audio "$CALDERA_FIFO"
 chmod 0660 "$CALDERA_FIFO"
 
 cat > "$CALDERA_ASOUND_TMP" <<EOF
+</usr/share/alsa/alsa.conf>
+
 pcm.caldera_fifo {
     type plug
     slave {
